@@ -1,18 +1,21 @@
-# PaperVII — Lean 4 companion record (version 2)
+# PaperVII — Lean 4 companion record (version 3)
 
 A Lean 4 / Mathlib formalization of Lemma 2.1, Proposition 2.2, Theorem 1.1(1), the two explicit bounds of
-Theorem 1.1(2), Theorem 1.1(3) (the `δ_M` bounds, and the partition-rank bounds over finite fields) and Theorem 1.2
-of the paper below. It covers linear matrix spaces over every field `F : Type` (with `r` the commutative rank over `F̄`),
+Theorem 1.1(2), Theorem 1.1(3) (the `δ_M` bounds, and the partition-rank bounds over finite fields), Theorem 1.2, Theorem 1.3 and
+Proposition 1.4 of the paper below. It covers linear matrix spaces over every field `F : Type` (with `r` the commutative rank over `F̄`),
 the slice rank of order-3 tensors over every field, Paper III's `M(r)`, and, for the partition-rank bounds,
-`𝓜_d`-matrices over finite fields. All of these results are premise-free (the partition-rank bounds for
-`F, a, b : Type`).
+`𝓜_d`-matrices over finite fields. All of these results are proved with no named input (the partition-rank
+bounds for `F, a, b : Type`).
 
 > Tejasvi Singh Tomar, *A Polynomial Defect Below 2r for Non-Commutative Rank, Order-3 Tensor Slice Rank, and
-> Multilinear Partition Rank* (2026). Zenodo concept `10.5281/zenodo.25496966` (version 2:
-> `10.5281/zenodo.25506331`); aiXiv `2612.08221v2`.
+> Multilinear Partition Rank* (2026). Zenodo concept `10.5281/zenodo.25496966` (version 3:
+> `10.5281/zenodo.25543770`); aiXiv `2612.08221v3`.
 
-Theorem, proposition and lemma numbers refer to that paper. Its theorems, Proposition 2.2 and Lemma 2.1 read the same
-in versions 1 and 2 of the paper; version 2 adds two points of proof (the inductions run over `F̄`, and `Δ(5) = 3` in
+Theorem, proposition, lemma and table numbers refer to version 3 of that paper; the Lean statements of Theorem 1.3 and
+Proposition 1.4 were compared with the version whose `main.tex` has sha256
+`150bb6796994dd21ca9df3baa72a46ef177c75ba0974dff8b2afa0236cce7817`. Version 3 adds Theorem 1.3, Proposition 1.4 and
+Section 5 (Lemma 5.1, Tables 2 and 3); Theorems 1.1 and 1.2, Proposition 2.2 and Lemma 2.1 read the same in versions
+1, 2 and 3 of the paper; version 2 adds two points of proof (the inductions run over `F̄`, and `Δ(5) = 3` in
 the proof of Theorem 1.1(2)). The audits of version 1 of this record compared the Lean statements with a
 pre-publication draft of the paper, which differs from the published statements only in the wording of
 Proposition 2.2 and of the "moreover" clause of Theorem 1.1(2); the audit of version 2 used version 2 of the paper.
@@ -22,9 +25,29 @@ Proposition 2.2 and of the "moreover" clause of Theorem 1.1(2); the audit of ver
 
 License: Apache-2.0 (see `LICENSE`).
 
+## Changes since version 2
+
+- **Theorem 1.3 is proved**, with no named input: `M(r) ≤ 2r − ⌊log₂ r⌋ − 1` for every `r ≥ 14` with
+  `r ∉ {16, 20, 28}`, over every infinite field, for `M(r)`, and over every field `F : Type` together with the
+  slice-rank form (`LogPlusOne.lean`, `LogPlusField.lean`).
+- **Proposition 1.4 is proved**, with no named input: `M(25) ≤ 44`, `M(31) ≤ 56`, `M(33) ≤ 60`, `M(34) ≤ 62`,
+  `M(35) ≤ 63`, `M(36) ≤ 66`, `M(38) ≤ 70`, `M(39) ≤ 71`, `M(40) ≤ 73`, and the consequences `M(50) ≤ 94`,
+  `M(51) ≤ 95`, `M(62) ≤ 118` and `M(2^m − 1) ≤ 2^{m+1} − m − 3` for every `m ≥ 5`, in the same forms (for matrix
+  spaces).
+- **Tables 2 and 3 are checked by the Lean kernel.** Lemma 5.1 is the Boolean check `exclOK` with its soundness theorem
+  `excl_sound` (`LogPlusDefs.lean`, `Excl.lean`), derived from the master step of version 1. The certificate for every
+  rank `t ≤ 255` is evaluated by `decide +kernel` (`certOK_all`, `LogPlusTable.lean`), so the base range of
+  Theorem 1.3 and Proposition 1.4 does not depend on the paper's script. The ranks at which an exclusion is needed are
+  exactly those of Tables 2 and 3.
+- The bounds `M(10) ≤ 16` and `M(11) ≤ 17` come from the PaperVI Lean 4 companion record, version 2 (Zenodo
+  `10.5281/zenodo.25539235`), whose module `lean/PaperVI/NoNamedInput.lean` is included byte-identically.
+- No file of version 2 changed. New files: six `PaperVII` modules (`LogPlusDefs`, `Excl`, `LogPlusTable`,
+  `LogPlusOne`, `Statements3`, `LogPlusField`), the check module `lean/PaperVIICheck/AxPaperVII3.lean` and the
+  included `lean/PaperVI/NoNamedInput.lean`.
+
 ## Changes since version 1
 
-- **Theorem 1.2(2) is proved**, with no named premise (`Thm12TwoSmall.lean`, `Thm12TwoPow.lean`): the five small
+- **Theorem 1.2(2) is proved**, with no named input (`Thm12TwoSmall.lean`, `Thm12TwoPow.lean`): the five small
   bounds `M(18) ≤ 31`, `M(24) ≤ 43`, `M(26) ≤ 46`, `M(30) ≤ 55`, `M(32) ≤ 58`, and `M(2^m) ≤ 2^{m+1} − m − 1` for
   every `m ≥ 5`, over every infinite field and for `M(r)`.
 - **Every field and slice rank** (`StatementsField.lean`, `EveryField.lean`): Theorem 1.1(1), the two bounds of
@@ -39,18 +62,18 @@ License: Apache-2.0 (see `LICENSE`).
 - **The cited base cases `M(5) ≤ 7` and `M(8) ≤ 13` are proved**, through the vendored Paper III Sections 3–4 Lean
   record, which proves them over every infinite field; its definitions of `crk` and `ncrk` agree with ours by `rfl`
   (`PaperIIIBase.lean`). So the bound `2r − (3/4) r^{1/4}`, its `M(r)` form and `δ_M(r) ≥ (3/4) r^{1/4}` have no named
-  premise (`Final.lean`).
-- **Theorem 1.2(1) has no named premise.** Its base range `crk ≤ 31` is proved here (`SmallRanks.lean`): the master
+  input (`Final.lean`).
+- **Theorem 1.2(1) has no named input.** Its base range `crk ≤ 31` is proved here (`SmallRanks.lean`): the master
   step of this paper (Proposition 2.2) gives `M(14) ≤ 24`, `M(16) ≤ 28`, `M(17) ≤ 29` and `M(20) ≤ 36` from smaller
   values, and the bound `M(10) ≤ 16` is not used. The paper starts the induction from Paper VI's `H*_17`; the bound
   function below rank `16` differs from the paper's accordingly (`LogArith.lean`).
-- **The partition-rank bounds have no named premise** for `F, a, b : Type` (`prQuarter_holds`): two bridge modules of
+- **The partition-rank bounds have no named input** for `F, a, b : Type` (`prQuarter_holds`): two bridge modules of
   the PaperIV Lean record prove Paper III's Theorem 1.3 there (`MLNCBridge.PaperIII_Thm13_holds`). For arbitrary
-  universes, `prQuarter_final` takes it as its only named premise, `PaperIII_Thm13`.
+  universes, `prQuarter_final` takes it as its only named input, `PaperIII_Thm13`.
 
 ## Headline results
 
-**Over every infinite field `K : Type`, with no named premises:**
+**Over every infinite field `K : Type`, with no named inputs:**
 - **Theorem 1.1(1)**: `polyDefect : PolyDefect`. For every `0 < α < log₂(6/5)` there is `c > 0`, the same for every
   infinite field, with `ncrk L ≤ 2 crk L − c · crk(L)^α` for every space `L` with `crk L ≥ 1`.
 - **Theorem 1.1(2)**: `quarterBound_final : DefectBound K (3/4) (1/4)` and `fifthBound : DefectBound K (4/5) (1/5)`,
@@ -58,6 +81,10 @@ License: Apache-2.0 (see `LICENSE`).
 - **Theorem 1.2(1)**: `logBound : LogBound K`, that is `ncrk L ≤ 2r − ⌊log₂ r⌋` for `r = crk L ≥ 16`.
 - **Theorem 1.2(2)**: `smallBounds : SmallBounds K` (`M(18) ≤ 31`, `M(24) ≤ 43`, `M(26) ≤ 46`, `M(30) ≤ 55`,
   `M(32) ≤ 58`) and `pow2Bound : Pow2Bound K` (`ncrk L ≤ 2^{e+1} − e − 1` whenever `crk L = 2^e`, `e ≥ 5`).
+- **Theorem 1.3**: `logPlusOneBound : LogPlusOneBound K`, that is `ncrk L ≤ 2r − ⌊log₂ r⌋ − 1` for
+  `r = crk L ≥ 14` with `r ∉ {16, 20, 28}`.
+- **Proposition 1.4**: `smallDrops : SmallDrops K`: the nine bounds `M(25) ≤ 44`, …, `M(40) ≤ 73`, the consequences
+  `M(50) ≤ 94`, `M(51) ≤ 95`, `M(62) ≤ 118`, and `ncrk L ≤ 2^{j+1} − j − 3` whenever `crk L = 2^j − 1`, `j ≥ 5`.
 - **Small ranks** (auxiliary to Theorem 1.2): `ncrk_le_smallBound`, that is `ncrk L ≤ smallBound (crk L)` for
   `crk L ≤ 31`, with `smallBound` the table of `SmallRanks.lean`; in particular `M(14) ≤ 24`, `M(16) ≤ 28`,
   `M(17) ≤ 29` and `M(20) ≤ 36`. These values are Paper VI's (Theorem 1.2(2), and `H*_17(20)`), proved here by a
@@ -67,15 +94,17 @@ License: Apache-2.0 (see `LICENSE`).
   `master_abstract` used in the proofs.
 
 **Over every field `F : Type`, with `r = crk(L_{F̄})` for matrix spaces and `r = max_{x ∈ F̄^a} rank M(x)` for the
-slice pencil of an order-3 tensor, with no named premises:**
+slice pencil of an order-3 tensor, with no named inputs:**
 - **Theorem 1.1(1)**: `polyDefectField : PolyDefectField`. For every `0 < α < log₂(6/5)` there is `c > 0` with
   `ncrk_F(L) ≤ 2r − c r^α` and `SR_F(T) ≤ 2r − c r^α` for `r ≥ 1`, the same `c` for every field and both forms.
 - **Theorem 1.1(2)**: `quarterField` and `fifthField`, both forms.
 - **Theorem 1.2(1)**: `logBoundField : LogBoundField`, both forms.
 - **Theorem 1.2(2)**: `smallBoundsField : SmallBoundsField` and `pow2BoundField : Pow2BoundField`, for matrix spaces.
+- **Theorem 1.3**: `logPlusOneBoundField : LogPlusOneBoundField`, both forms.
+- **Proposition 1.4**: `smallDropsField : SmallDropsField`, for matrix spaces.
 - **Lemma 2.1**: `laurent_rank : LaurentRank K`, over every field `K`.
 
-**For Paper III's `M(r)` (`Mmax`, a supremum over algebraically closed fields), with no named premises:**
+**For Paper III's `M(r)` (`Mmax`, a supremum over algebraically closed fields), with no named inputs:**
 - **Theorem 1.1(1) and the first claim of Theorem 1.1(3)**: `mmaxPolyDefect : MmaxPolyDefect`. For every
   `0 < α < log₂(6/5)` there is `c > 0` with `M(r) ≤ 2r − c r^α` (`r ≥ 1`) and `δ_M(r) ≥ c r^α` (`r ≥ 2`).
 - **Theorem 1.1(2)**: `mmaxQuarter_final : MmaxDefect (3/4) (1/4)` and `mmaxFifth : MmaxDefect (4/5) (1/5)`.
@@ -83,14 +112,16 @@ slice pencil of an order-3 tensor, with no named premises:**
   `r ≥ 2`.
 - **Theorem 1.2(1)**: `mmaxLogBound : MmaxLogBound`.
 - **Theorem 1.2(2)**: `mmaxSmallBounds : MmaxSmallBounds` and `mmaxPow2Bound : MmaxPow2Bound`.
+- **Theorem 1.3**: `mmaxLogPlusOneBound : MmaxLogPlusOneBound`.
+- **Proposition 1.4**: `mmaxSmallDrops : MmaxSmallDrops`.
 
 **For `𝓜_d`-matrices over a finite field `F : Type`, with row and column index types `a, b : Type`, with no named
-premises:**
+input:**
 - **Theorem 1.1(3), partition-rank bounds** (with `MRk_F(M) = CR(M) = r ≥ 2`): `prQuarter_holds : PRQuarter F n a b`,
   that is `PR_F(M) ≤ 4r − (3/4) r^{1/4}` (`d = 2`) and `PR_F(M) ≤ 2^d r − (3/4) d r^{1/4}` (`d ≥ 3`). As in the
   paper, it combines Paper III's Theorem 1.3 (proved for `F, a, b : Type` by the vendored bridge,
   `MLNCBridge.PaperIII_Thm13_holds`) with `δ_M(r) ≥ (3/4) r^{1/4}`; only the clause for `r ≥ 2` (Theorem 1.3(2)) is
-  used. For arbitrary universes, `prQuarter_final` proves the same from the named premise `PaperIII_Thm13`.
+  used. For arbitrary universes, `prQuarter_final` proves the same from the named input `PaperIII_Thm13`.
 
 ## Status
 
@@ -98,21 +129,23 @@ premises:**
 |---|---|
 | Toolchain | Lean `v4.35.0` (`lean/lean-toolchain`) |
 | Mathlib | `56a005855ea17e0b0958f73ec801ae140b0a1679` |
-| Modules | 159: 27 `lean/PaperVII/*.lean` (namespace `PaperVII`), 1 check module `lean/PaperVIICheck/AxPaperVII.lean`, the vendored Paper III record (38 `PaperIII` modules and its check module), the vendored PaperVI record tree (16 `PaperVI` modules, its check module, 24 `PaperIV`, 10 `TensorRanksII`, 37 `MLNC` and 2 `Bridge` modules) and 2 more `Bridge` modules from the PaperIV record |
-| Build | full build from source, every module recompiled in dependency order: 159/159 modules compiled; no compiler output (0 errors, 0 warnings) from the 156 library modules (`build_final/`) |
-| Axioms | 242/242 `#print axioms` lines of `AxPaperVII` depend only on `[propext, Classical.choice, Quot.sound]` or a subset; they cover the main results and every `PaperVII` theorem and lemma. The vendored checks, rerun in the same build: `AxPaperVI` 171/171, `PaperIIIAxioms` 161/161 |
+| Modules | 167: 33 `lean/PaperVII/*.lean` (namespace `PaperVII`), 2 check modules `lean/PaperVIICheck/AxPaperVII.lean` and `lean/PaperVIICheck/AxPaperVII3.lean`, the vendored Paper III record (38 `PaperIII` modules and its check module), the vendored PaperVI record tree (16 `PaperVI` modules, its check module, 24 `PaperIV`, 10 `TensorRanksII`, 37 `MLNC` and 2 `Bridge` modules), 2 more `Bridge` modules from the PaperIV record, and `lean/PaperVI/NoNamedInput.lean` from version 2 of the PaperVI record |
+| Build | full build from source, every module recompiled in dependency order: 167/167 modules compiled; no compiler output (0 errors, 0 warnings) from the 163 library modules (`build_final/`) |
+| Axioms | 242/242 `#print axioms` lines of `AxPaperVII` depend only on `[propext, Classical.choice, Quot.sound]` or a subset; they cover the main results and every `PaperVII` theorem and lemma. `AxPaperVII3` 21/21 for the results new in version 3. The vendored checks, rerun in the same build: `AxPaperVI` 171/171, `PaperIIIAxioms` 161/161 |
 | Forbidden constructs | no `sorry`, `admit`, `axiom` declarations, `native_decide`, `unsafe`, `implemented_by`, `extern`, `opaque` |
-| Review | the audits of version 1 (`audits/AUDIT_SUMMARY.md`, `audits/AUDIT_P7V1_FINAL_*.md`, `audits/AUDIT_P7V2_*.md`) and an audit of the changes in version 2 (`audits/AUDIT_RECORD_V2_*.md`) |
+| Review | the audits of version 1 (`audits/AUDIT_SUMMARY.md`, `audits/AUDIT_P7V1_FINAL_*.md`, `audits/AUDIT_P7V2_*.md`) an audit of the changes in version 2 (`audits/AUDIT_RECORD_V2_*.md`) and an audit of the changes in version 3 (`audits/AUDIT_RECORD_V3_*.md`) |
 
 ## Contents and provenance
 
-- `lean/PaperVII/` (27 modules, namespace `PaperVII`): the new formalization. The modules are `Statements`,
+- `lean/PaperVII/` (33 modules, namespace `PaperVII`): the new formalization. The modules are `Statements`,
   `Laurent`, `MasterAux`, `MasterBlk`, `MasterPt`, `MasterPencil`, `MasterSchur`, `Adapt`, `MasterAbs1`, `MasterAbs`,
   `Step1`, `Step2`, `LogArith`, `LogBound`, `PaperIIIBase`, `SmallRanks`, `LogMain`, `PolyStep`, `PolyMain`,
-  `PolyExplicit`, `PolyGeneral`, `PRBound`, `Final`, `Thm12TwoSmall`, `Thm12TwoPow`, `StatementsField` and
-  `EveryField`; the last four are new in version 2.
+  `PolyExplicit`, `PolyGeneral`, `PRBound`, `Final`, `Thm12TwoSmall`, `Thm12TwoPow`, `StatementsField`, `EveryField`,
+  `LogPlusDefs`, `Excl`, `LogPlusTable`, `LogPlusOne`, `Statements3` and `LogPlusField`; `Thm12TwoSmall`,
+  `Thm12TwoPow`, `StatementsField` and `EveryField` are new in version 2, the last six in version 3.
 - `lean/PaperVIICheck/AxPaperVII.lean`: prints `#print axioms` for the main results and for every `PaperVII`
-  theorem and lemma.
+  theorem and lemma of version 2; `lean/PaperVIICheck/AxPaperVII3.lean` (new in version 3) for the results new in
+  version 3 and the theorems they rest on.
 - **Vendored unchanged from the PaperVI Lean 4 companion record version 1** (Zenodo `10.5281/zenodo.25494294`,
   concept `10.5281/zenodo.25494293`). All 90 of its `.lean` files are included, each byte-identical to the file of
   the same path in that record (its `BUILD_ORDER.txt` and `lakefile.toml` are replaced by this record's):
@@ -120,6 +153,9 @@ premises:**
   - `lean/PaperIV/` (24 modules), `lean/TensorRanksII/` (10), `lean/MLNC/` (37) and `lean/Bridge/Iface.lean`,
     `lean/Bridge/Mmax.lean`, which that record in turn vendors from the PaperIV Lean record version 1
     (`10.5281/zenodo.25480026`).
+- **Included unchanged from the PaperVI Lean 4 companion record version 2** (Zenodo `10.5281/zenodo.25539235`, new
+  in version 3): `lean/PaperVI/NoNamedInput.lean`, byte-identical to the file of the same path in that record. Every
+  file it imports is in this record and byte-identical to the file of the same path in that record.
 - **Vendored unchanged from the PaperIV Lean record version 1** (`10.5281/zenodo.25480026`), directly:
   `lean/Bridge/Encode.lean` and `lean/Bridge/Main.lean`, each byte-identical to the file of the same path in that
   record. They prove Paper III's Theorem 1.3 in the form `PaperIII_Thm13` for `F, a, b : Type`.
@@ -139,6 +175,8 @@ premises:**
     from `PaperIV.Thm13PR` the definitions `Mmax` and `deltaM`, the lemmas `popc_pos` and `Mmax_zero`, and the
     statement `PaperIII_Thm13` (with the `𝓜_d`-matrix notions `CR`, `MRk`, `PR` of `PaperIV.MultilinDefs`);
   - from `Bridge`: `MLNCBridge.PaperIII_Thm13_holds` (`Bridge.Main`);
+  - from `PaperVI` (version 2, new in version 3): `M(10) ≤ 16` (`ncrk_le_16_final`) and `M(11) ≤ 17`
+    (`ncrk_le_17_final`), used in the base range of Theorem 1.3;
   - from `PaperVI`: Lemma 3.1(1) (`univ_comp`), helper lemmas (for example `comp_blocks`, `comp_transport`,
     `finrank_map_eq_rank`),
     `M(11) ≤ 17`, `M(12) ≤ 20` and `M(13) ≤ 21` given `M(5) ≤ 7`
@@ -161,13 +199,16 @@ The recorded build compiled each file directly with `lean` against a prebuilt Ma
 - The final build wrote into an existing olean directory (that of the PaperVI record's build, later also used while
   developing the `PaperVII` modules), overwriting the olean of every module.
 
+The kernel checks of the certificates of Theorem 1.3 and Proposition 1.4 (`certOK_0_63` … `certOK_192_255` in
+`LogPlusTable.lean`) take about half a minute.
+
 `lean/lakefile.toml` is provided for convenience (`lake exe cache get && lake build`), but the recorded build did
 not go through Lake.
 
 ## What is formalized
 
-"Named premise" means a result not formalized here, taken as an explicit premise (a `Prop`-valued definition) of
-the theorems that use it. None is left for the headline results. The forms with named premises (`quarterBound`,
+"Named input" means a result not formalized here, taken as an explicit hypothesis (a `Prop`-valued definition) of
+the theorems that use it. None is left for the headline results. The forms with named inputs (`quarterBound`,
 `mmaxQuarter`, `deltaQuarter`, `prQuarter`) are also included, and `prQuarter_final` takes `PaperIII_Thm13` for
 arbitrary universes.
 
@@ -189,7 +230,7 @@ arbitrary universes.
   itself is not formalized. In (2), the bound `k + p_c + M(arg)` is proved in the sharper form `k + p_c + ncrk B̂'`
   with `crk B̂' ≤ arg`.
 
-| Paper VII | Lean (namespace `PaperVII`) | Premises (fields) | File |
+| Paper VII | Lean (namespace `PaperVII`) | Named inputs (fields) | File |
 |---|---|---|---|
 | Lemma 2.1 | `laurent_rank` (`LaurentRank K`) | none (every field) | `Laurent` |
 | Lemma 2.1, pencil form (used for Proposition 2.2) | `pencil_rank` | none (infinite `K`) | `Laurent` |
@@ -212,7 +253,7 @@ arbitrary universes.
 | Theorem 1.1(3), partition-rank bounds, infinite `F` | — | not formalized | |
 | Theorem 1.2(1), `M(r) ≤ 2r − ⌊log₂ r⌋` for `r ≥ 16` | `logBound` (`LogBound K`); `ncrk_le_Ulog` is the form `M(r) ≤ U(r)` of its proof, with `U` changed at `10`, `11` | none (infinite `K`) | `LogMain` |
 | Theorem 1.2(1) for `M(r)` | `mmaxLogBound` (`MmaxLogBound`) | none | `LogMain` |
-| Proof of Theorem 1.2(1), the base range: `M(t) ≤ smallBound(t)` for `t ≤ 31`, including `M(14) ≤ 24`, `M(16) ≤ 28`, `M(17) ≤ 29` and `M(20) ≤ 36` | `ncrk_le_smallBound` (no named premise; for `crk L ≤ 31`); its induction steps `special_14`, `special_16`, `special_17`, `special_20` take the smaller values as an argument | none (infinite `K`) | `SmallRanks` |
+| Proof of Theorem 1.2(1), the base range: `M(t) ≤ smallBound(t)` for `t ≤ 31`, including `M(14) ≤ 24`, `M(16) ≤ 28`, `M(17) ≤ 29` and `M(20) ≤ 36` | `ncrk_le_smallBound` (no named input; for `crk L ≤ 31`); its induction steps `special_14`, `special_16`, `special_17`, `special_20` take the smaller values as an argument | none (infinite `K`) | `SmallRanks` |
 | The cited base cases `M(5) ≤ 7` (Paper III, Proposition 3.3) and `M(8) ≤ 13` (Paper III, Proposition 3.5) | `base5`, `base8` (from the vendored Paper III record) | none (infinite `K`) | `PaperIIIBase` |
 | Theorem 1.2(2), the five small bounds | `smallBounds` (`SmallBounds K`); `mmaxSmallBounds` for `M(r)`; proved by `special_18`, `special_24`, `special_26`, `special_30`, `special_32` | none (infinite `K`) | `Thm12TwoSmall` |
 | Theorem 1.2(2), powers of two: `M(2^m) ≤ 2^{m+1} − m − 1` for `m ≥ 5` | `pow2Bound` (`Pow2Bound K`); `mmaxPow2Bound` for `M(r)`; `ncrk_le_pow2_sub_one`, `special_64`, `pow2_step`, `pow2_all` | none (infinite `K`) | `Thm12TwoPow` |
@@ -220,17 +261,24 @@ arbitrary universes.
 | Theorem 1.1(2) over every field and for slice rank | `quarterField`, `fifthField` (`DefectBoundField`, `SliceDefectBound`) | none (`F : Type`) | `EveryField` |
 | Theorem 1.2(1) over every field and for slice rank | `logBoundField` (`LogBoundField`) | none (`F : Type`) | `EveryField` |
 | Theorem 1.2(2) over every field (matrix spaces) | `smallBoundsField`, `pow2BoundField` | none (`F : Type`) | `EveryField` |
+| Theorem 1.3, `M(r) ≤ 2r − ⌊log₂ r⌋ − 1` for `r ≥ 14`, `r ∉ {16, 20, 28}` | `logPlusOneBound` (`LogPlusOneBound K`); `logPlusOne_ncrk`; `ncrk_le_Ufin` is the form `M(r) ≤ U(r)` of its proof | none (infinite `K`) | `LogPlusOne`, `LogPlusField` |
+| Theorem 1.3 for `M(r)` | `mmaxLogPlusOneBound` (`MmaxLogPlusOneBound`) | none | `LogPlusField` |
+| Theorem 1.3 over every field and for slice rank | `logPlusOneBoundField` (`LogPlusOneBoundField`) | none (`F : Type`) | `LogPlusField` |
+| Proposition 1.4, with its consequences | `smallDrops` (`SmallDrops K`), `mmaxSmallDrops`, `smallDropsField`; `smallDrops_ncrk`, `pow2SubOne_ncrk` | none (infinite `K`; every field `F : Type` for `smallDropsField`) | `LogPlusOne`, `LogPlusField` |
+| Lemma 5.1, as a check | `exclOK` (the check), `excl_sound` (its soundness), `chain` (line 3 of the chain of Step 3 in Section 3, with the bounds `U`) | none (infinite `K`) | `LogPlusDefs`, `Excl` |
+| Tables 2 and 3: the base range `14 ≤ r ≤ 255` | `certOK` (one certificate per rank), `certOK_all` (all ranks `t ≤ 255`, by `decide +kernel`), `ncrk_le_Ufin_low` (the induction) | none (infinite `K`) | `LogPlusDefs`, `LogPlusTable` |
+| Proof of Theorem 1.3, the induction for `r ≥ 256` | `ncrk_le_Ufin_aux`, `even_final` | none (infinite `K`) | `LogPlusOne` |
 | Tools for the every-field and slice-rank forms: Paper III's Lemma 2.1 (transfer) and Theorem 1.2(4) (covering step) | `ncrk_eq_bc`, `sliceRank_le_and_rankBar` (from `PaperIII.ncrk_bc_eq`, `PaperIII.sliceRank_le_ncrk`, `PaperIII.genRank_eq_crk`) | none | `EveryField` |
 
-The "Premises" column lists named premises and field assumptions. The induction steps `special_14`, `special_16`,
+The "Named inputs" column lists named inputs and field assumptions. The induction steps `special_14`, `special_16`,
 `special_17` and `special_20` also take the induction hypothesis (the smaller values) as an argument, and
 `defect_induction` takes a base-range hypothesis and a threshold hypothesis, which `polyDefect`, `quarterBound` and
 `fifthBound` supply; `pow2_step` takes the bounds at `2^m` and `2^{m−1}` as arguments, which `pow2_all` supplies.
 
 The forms `quarterBound`, `mmaxQuarter`, `deltaQuarter` (`PolyExplicit`, `PolyGeneral`) and `prQuarter` (`PRBound`)
-take `M(5) ≤ 7` and `M(8) ≤ 13` as named premises; the `_final` forms discharge them with `base5` and `base8`.
+take `M(5) ≤ 7` and `M(8) ≤ 13` as named inputs; the `_final` forms discharge them with `base5` and `base8`.
 
-Named premise: only `PaperIII_Thm13 F n a b`, for `prQuarter_final` (and `prQuarter`). It is Paper III,
+Named input: only `PaperIII_Thm13 F n a b`, for `prQuarter_final` (and `prQuarter`). It is Paper III,
 Theorem 1.3(1)–(2), finite-field case (`PaperIV/Thm13PR.lean`): `CR(M) = 1 ⇒ PR_F(M) = 1`, and
 `PR_F(M) ≤ 4r − δ_M(r)` (`d = 2`) and `PR_F(M) ≤ 2^d r − d δ_M(r)` (`d ≥ 3`) when `r = CR(M) ≥ 2` and
 `MRk_F(M) = r`. Only the second clause is used. For `F, a, b : Type` it is proved by the vendored bridge
@@ -247,7 +295,7 @@ Theorem 1.3(1)–(2), finite-field case (`PaperIV/Thm13PR.lean`): `CR(M) = 1 ⇒
 - The final clause of Theorem 1.2(2) ("the saving `2r − s₂(r) − M(r)` is at least `m` along `r = 2^m ≥ 32`") is the
   bound `M(2^m) ≤ 2^{m+1} − m − 1` rewritten with `s₂(2^m) = 1`; it is not stated separately.
 - The forms over fields, tensors and index types in higher universes (the every-field forms are for `F : Type`), and
-  the partition-rank bounds for `F`, `a` or `b` in a higher universe without the named premise `PaperIII_Thm13`.
+  the partition-rank bounds for `F`, `a` or `b` in a higher universe without the named input `PaperIII_Thm13`.
 
 **Proof route (differences from the paper):**
 - **Lemma 2.1** is proved through a normal form `F N₀ E = diag(I, 0)`, `F N₁ E = [[A, 0], [C, I]]`
@@ -298,6 +346,22 @@ Theorem 1.3(1)–(2), finite-field case (`PaperIV/Thm13PR.lean`): `CR(M) = 1 ⇒
     (`pow2_step`) applies the master step with `P = 2^{m−1}`: the bounds below `2^{m−1}` force
     `r_{Q_Q} ∈ {P − 1, P}`, the bounds at and just above `2^{m−1}` bound `a + b`, and linear arithmetic in `P` and `m`
     gives a contradiction for `m ≥ 9`, with `P = 32, 64, 128` checked separately for `m = 6, 7, 8`, as in the paper.
+- **Theorem 1.3 and Proposition 1.4** (new in version 3):
+  - Lemma 5.1 is the Boolean check `exclOK`, proved sound (`excl_sound`) from the master step of version 1. It
+    enumerates every tuple `(r_Q, r_R, q, c, p*, j, q*)` that the master step and the bounds `U` below the rank allow,
+    and every `r_{Q_Q} ≤ j`; the contradiction is line 3 of the chain of Step 3 in Section 3, with `U` in place of
+    `M` (`chain`). The inequality `p* + 2q* ≥ 2r_Q − Δ_Q` used in the paper's statement of Lemma 5.1 is not needed.
+  - Each rank `t ≤ 255` is one certificate `certOK t`: either the inherited bound (doubling, Theorem 1.2(1), the
+    bounds of Theorem 1.2(2), the table `smallBound` of version 1, and `M(10) ≤ 16`, `M(11) ≤ 17` from version 2 of the
+    PaperVI record) is at most `U(t)`, or the check excludes `ncrk ≥ U(t) + 1`. The paper excludes the values from the
+    inherited bound down to `U(t) + 1` one at a time (two values at `r = 40`); since the master step applies to every
+    space with `ncrk ≥ r + N`, one exclusion per rank suffices. The rows of Tables 2 and 3 are not transcribed: the
+    kernel evaluates the 256 certificates (`certOK_all`), and the ranks that need the check are exactly those of the
+    two tables.
+  - The table `U` (`Ufin`) is the paper's for `t ≤ 127` and `T(t) = 2t − ⌊log₂ t⌋ − 1` for `128 ≤ t ≤ 255`.
+  - For `r ≥ 256` the induction follows the paper: doubling for odd `r`, and for even `r = 2k` the master step with
+    `N = T(k)` and `r_min = k`, after which `chain` and `g(t) ≥ ⌊log₂ t⌋ + 1` give a contradiction for
+    `m = ⌊log₂ k⌋ ≥ 7` (`ncrk_le_Ufin_aux`, `even_final`).
 - **Every field and slice rank**: Paper III's Lemma 2.1 without `PR_F` (`PaperIII.ncrk_bc_eq`) carries each bound over
   `F̄` to `ncrk_F(L)`; the covering step `SR_F(T) ≤ ncrk_F(M)` (`PaperIII.sliceRank_le_ncrk`) and
   `max_{x ∈ F̄^a} rank M(x) = crk(M_{F̄})` (`PaperIII.genRank_eq_crk`) give the slice-rank forms.
@@ -312,7 +376,9 @@ The record was reviewed by independent auditors that did not write the code.
   with the response `audits/AUDIT_P7V2_FINAL_1_RESPONSE.md`) and a delta check (`audits/AUDIT_P7V2_FINAL_2.md`, with
   the response `audits/AUDIT_P7V2_FINAL_2_RESPONSE.md`) of the second. In these reports, "version 1" and "version 2"
   of the record refer to the two development cuts of version 1.
-- **Version 2**: an audit of the changes in this version (`audits/AUDIT_RECORD_V2_*.md`).
+- **Version 2**: an audit of the changes in that version (`audits/AUDIT_RECORD_V2_*.md`).
+- **Version 3**: an audit of the changes in this version (`audits/AUDIT_RECORD_V3_1.md`, with the response
+  `audits/AUDIT_RECORD_V3_1_RESPONSE.md`).
 
 ## Acknowledgement
 

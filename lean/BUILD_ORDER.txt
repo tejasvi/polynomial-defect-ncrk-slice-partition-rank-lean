@@ -1,5 +1,5 @@
-# Dependency order of the recorded build: one wave per line, at most four files per wave;
-# every file imports only files of earlier waves (and Mathlib).
+# Dependency order of the recorded build: one wave per line; every file imports only files of
+# earlier waves (and Mathlib).
  1: MLNC/Kron.lean MLNC/Spec.lean MLNC/Spec7.lean PaperIII/Alt3.lean
  2: PaperIII/Defs.lean PaperIII/Generic.lean PaperIII/H12.lean PaperIII/ILog.lean
  3: PaperIII/TableLowerB.lean PaperIII/Thm12Two.lean PaperIV/Cdq.lean PaperIV/MultilinDefs.lean
@@ -71,3 +71,9 @@
 69: PaperVII/Final.lean
 70: PaperVII/EveryField.lean
 71: PaperVIICheck/AxPaperVII.lean
+72: PaperVII/LogPlusDefs.lean PaperVI/NoNamedInput.lean PaperVII/Statements3.lean
+73: PaperVII/Excl.lean
+74: PaperVII/LogPlusTable.lean
+75: PaperVII/LogPlusOne.lean
+76: PaperVII/LogPlusField.lean
+77: PaperVIICheck/AxPaperVII3.lean
