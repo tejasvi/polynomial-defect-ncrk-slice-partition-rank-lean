@@ -40,8 +40,9 @@ the maximum rank over the members of the space, and `ncrk` is the minimal compre
   `DeltaQuarter` is `δ_M(r) ≥ (3/4) r^{1/4}` for `r ≥ 2`.
 * `LogBound K` (**Theorem 1.2(1)**): `crk L ≥ 16 → ncrk L ≤ 2 crk L − ⌊log₂ crk L⌋`. It is proved with no named
   hypothesis (`logBound`, `LogMain.lean`), from the small-rank table of `SmallRanks.lean`.
-* `SmallBounds K` and `Pow2Bound K` (**Theorem 1.2(2)**; stated, not proved). `MmaxLogBound`, `MmaxSmallBounds` and
-  `MmaxPow2Bound` are the forms of Theorem 1.2 for Paper III's `M(r)` (the last two stated, not proved).
+* `SmallBounds K` and `Pow2Bound K` (**Theorem 1.2(2)**), proved with no named premise (`smallBounds`,
+  `Thm12TwoSmall.lean`; `pow2Bound`, `Thm12TwoPow.lean`). `MmaxLogBound`, `MmaxSmallBounds` and `MmaxPow2Bound` are
+  the forms of Theorem 1.2 for Paper III's `M(r)`.
 * `PRQuarter F n a b` (**Theorem 1.1(3), partition-rank bounds**, finite-field case): for an `𝓜_d`-matrix with
   `r = CR(M) ≥ 2` and `MRk_F(M) = r`, `PR_F(M) ≤ 4r − (3/4) r^{1/4}` (`d = 2`) and `PR_F(M) ≤ 2^d r − (3/4) d r^{1/4}`
   (`d ≥ 3`). It is proved as `prQuarter` (`PRBound.lean`) from the named hypothesis `PaperIII_Thm13` (Paper III,
@@ -55,12 +56,13 @@ the maximum rank over the members of the space, and `ncrk` is the minimal compre
 
 Proved with no named hypothesis (over every infinite field `K : Type`, or for `M(r)`): `LaurentRank` (every field),
 `MasterSchur`, `PolyDefect`, `MmaxPolyDefect`, `DefectBound K (3/4) (1/4)` and `DefectBound K (4/5) (1/5)`, their
-`MmaxDefect` forms, `DeltaQuarter`, `LogBound` and `MmaxLogBound`. `PRQuarter` is proved from `PaperIII_Thm13`, and
-with no named hypothesis for `F, a, b : Type` (`prQuarter_holds`, `Final.lean`).
+`MmaxDefect` forms, `DeltaQuarter`, `LogBound`, `MmaxLogBound`, `SmallBounds`, `Pow2Bound`, `MmaxSmallBounds` and
+`MmaxPow2Bound`. `PRQuarter` is proved from `PaperIII_Thm13`, and with no named hypothesis for `F, a, b : Type`
+(`prQuarter_holds`, `Final.lean`).
 
-Not stated here (not formalized): the slice-rank bounds `SR_F(T) ≤ …` (they need Paper III Theorem 1.2(4)); the
-transfer to an arbitrary, in particular finite, field via Paper III Lemma 2.1; and the partition-rank bounds of
-Theorem 1.1(3) for infinite `F` (only the finite-field case, `PRQuarter`, is stated and proved).
+The forms of Theorems 1.1 and 1.2 over every field `F` (with `r` the commutative rank over `F̄`) and for slice rank
+are stated in `StatementsField.lean` and proved in `EveryField.lean`. Not stated (not formalized): the partition-rank
+bounds of Theorem 1.1(3) for infinite `F` (only the finite-field case, `PRQuarter`, is stated and proved).
 
 Field caveat: the `Prop`s about matrix spaces over `K` are defined for every field. They match the paper only for
 infinite `K`, because for finite `K` the TensorRanksII `crk` is a maximum over `K`-points rather than the generic
@@ -225,14 +227,14 @@ def LogBound (K : Type*) [Field K] : Prop :=
   ∀ (m n : Type) [Fintype m] [Fintype n] (L : Submodule K (Matrix m n K)), 16 ≤ crk L →
     ncrk L + Nat.log 2 (crk L) ≤ 2 * crk L
 
-/-- **Theorem 1.2(2), the five small bounds** over `K` (stated, not proved). -/
+/-- **Theorem 1.2(2), the five small bounds** over `K`; proved over every infinite field as `smallBounds`. -/
 def SmallBounds (K : Type*) [Field K] : Prop :=
   ∀ (m n : Type) [Fintype m] [Fintype n] (L : Submodule K (Matrix m n K)),
     (crk L = 18 → ncrk L ≤ 31) ∧ (crk L = 24 → ncrk L ≤ 43) ∧ (crk L = 26 → ncrk L ≤ 46) ∧
       (crk L = 30 → ncrk L ≤ 55) ∧ (crk L = 32 → ncrk L ≤ 58)
 
-/-- **Theorem 1.2(2), powers of two** over `K`: `ncrk L ≤ 2^{e+1} − e − 1` whenever `crk L = 2^e`, `e ≥ 5`
-(stated, not proved). -/
+/-- **Theorem 1.2(2), powers of two** over `K`: `ncrk L ≤ 2^{e+1} − e − 1` whenever `crk L = 2^e`, `e ≥ 5`; proved
+over every infinite field as `pow2Bound`. -/
 def Pow2Bound (K : Type*) [Field K] : Prop :=
   ∀ (m n : Type) [Fintype m] [Fintype n] (L : Submodule K (Matrix m n K)) (e : ℕ), 5 ≤ e →
     crk L = 2 ^ e → ncrk L + e + 1 ≤ 2 ^ (e + 1)
@@ -240,11 +242,11 @@ def Pow2Bound (K : Type*) [Field K] : Prop :=
 /-- **Theorem 1.2(1)** for Paper III's `M(r)`. -/
 def MmaxLogBound : Prop := ∀ r : ℕ, 16 ≤ r → Mmax r + Nat.log 2 r ≤ 2 * r
 
-/-- **Theorem 1.2(2), the five small bounds**, for Paper III's `M(r)` (stated, not proved). -/
+/-- **Theorem 1.2(2), the five small bounds**, for Paper III's `M(r)`; proved as `mmaxSmallBounds`. -/
 def MmaxSmallBounds : Prop :=
   Mmax 18 ≤ 31 ∧ Mmax 24 ≤ 43 ∧ Mmax 26 ≤ 46 ∧ Mmax 30 ≤ 55 ∧ Mmax 32 ≤ 58
 
-/-- **Theorem 1.2(2), powers of two**, for Paper III's `M(r)` (stated, not proved). -/
+/-- **Theorem 1.2(2), powers of two**, for Paper III's `M(r)`; proved as `mmaxPow2Bound`. -/
 def MmaxPow2Bound : Prop := ∀ e : ℕ, 5 ≤ e → Mmax (2 ^ e) + e + 1 ≤ 2 ^ (e + 1)
 
 /-! ## Theorem 1.1(3), partition-rank bounds (finite fields) -/

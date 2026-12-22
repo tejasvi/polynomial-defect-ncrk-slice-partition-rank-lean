@@ -2,22 +2,23 @@
 
 | Check | Result |
 |---|---|
-| Forbidden tokens in the 155 Lean files | 0 |
-| Final build `build_final`: modules with exit code 0 | 155/155 |
-| Compiler output (errors or warnings) of the 152 library modules | none |
-| `#print axioms` lines of `AxPaperVII` within `[propext, Classical.choice, Quot.sound]` | 180/180 |
+| Forbidden tokens in the 159 Lean files | 0 |
+| Final build `build_final`: modules with exit code 0 | 159/159 |
+| Compiler output (errors or warnings) of the 156 library modules | none |
+| `#print axioms` lines of `AxPaperVII` within `[propext, Classical.choice, Quot.sound]` | 242/242 |
 | `#print axioms` lines of the vendored `AxPaperVI` within the same set | 171/171 |
 | `#print axioms` lines of the vendored `PaperIIIAxioms` within the same set | 161/161 |
-| Lean files whose SHA-256 equals the hash recorded by the build | 155/155 |
+| Lean files whose SHA-256 equals the hash recorded by the build | 159/159 |
 | Vendored files byte-identical to the PaperVI Lean record version 1 | 90/90 |
 | Vendored files byte-identical to the Paper III Sections 3–4 Lean record | 39/39 |
 | Vendored files byte-identical to the PaperIV Lean record version 1 (two bridge modules) | 2/2 |
 
-## Lean sources (34180 lines)
+## Lean sources (35093 lines)
 
 | File | Lines | SHA-256 |
 |---|---:|---|
 | `lean/PaperVII/Adapt.lean` | 111 | `66728678d67a6de1654303252aa15be23b59758634b195ed0076ffdb5af457b1` |
+| `lean/PaperVII/EveryField.lean` | 111 | `840fccc8035ef6b451f1c4fcb3fee1cebef78266b97fa84861c958163fa8c42b` |
 | `lean/PaperVII/Final.lean` | 56 | `f57040aa35533a483be99492a6c05ed2e830f773cfe9de2612e7b6ae1203494d` |
 | `lean/PaperVII/Laurent.lean` | 302 | `8b49ee5b0d62c8f52f262e6676f2b7c2f5fe2323bc3bc651d5ed14a8d5c4f443` |
 | `lean/PaperVII/LogArith.lean` | 145 | `418657a7fbd0c15d4a8aa6727dbe4e5750dd6160450d63a3caaad1749c7f874c` |
@@ -37,10 +38,13 @@
 | `lean/PaperVII/PolyMain.lean` | 143 | `dc51fb21243d1f2b9309461b612755259e0ae6a7976a58cc5079e030353a3d8d` |
 | `lean/PaperVII/PolyStep.lean` | 256 | `c9b128bebdabaed1fb02eaeb5875d0476f9608f9500715e8fcc4458657a99b0b` |
 | `lean/PaperVII/SmallRanks.lean` | 337 | `f78626df4734c82aea7470994fa7b6fbe542fbc6f6867e80f0a2bc5b873ff62f` |
-| `lean/PaperVII/Statements.lean` | 262 | `e3031c05fe26971359eda9be5d22cfb85281ebf72266fd29f397df8768613a51` |
+| `lean/PaperVII/Statements.lean` | 264 | `6089b305022fe3ebefb2081eb3d5a1f4d84c5a65a46d239165d3b15acc71ec19` |
+| `lean/PaperVII/StatementsField.lean` | 77 | `2d582db5b4424538170c12137999915de38da37c8c10bdddad98169f3bfbca41` |
 | `lean/PaperVII/Step1.lean` | 142 | `703621c7f9938ea77f245ab1b15f7598b2a307d45764e89a50798d039583dce1` |
 | `lean/PaperVII/Step2.lean` | 193 | `d1cf163f797909330e6e6ec2bf2ded59341c59b296ed3d7da5d86c33e7cba941` |
-| `lean/PaperVIICheck/AxPaperVII.lean` | 234 | `f4c2721568b22f8330c122ae6c665ca0082826474acf85aba711a9ff97c5962f` |
+| `lean/PaperVII/Thm12TwoPow.lean` | 345 | `1d0528d3ddcdd489b7541962e5bc4a6e5dcfcbddb4f4e895c1c7fde3dadce6d9` |
+| `lean/PaperVII/Thm12TwoSmall.lean` | 310 | `88c5233274e80db6e19a4ac5a6a730ffc9cdc4af8e769b941fca6ed2b9f5043f` |
+| `lean/PaperVIICheck/AxPaperVII.lean` | 302 | `8027089d07a90579dfbae256198578fe0648a9e1dcdd5e6f8e637ba1440ce018` |
 | `lean/PaperIII/Alt3.lean` | 180 | `f976e4186782670cb46e60cdcad23237c1064ffaf79a4ca94f25125948892583` |
 | `lean/PaperIII/Alt3Class.lean` | 689 | `e295d53ebdd0685b7d0bd7641c770e276f568903200e776c2cb617736a35e93c` |
 | `lean/PaperIII/AnyField.lean` | 412 | `8610915405da559e4bd4f0cccd9e2f6cd33ede933d927cc010c28d3dc5559c06` |

@@ -1,4 +1,4 @@
-import PaperVII.Final
+import PaperVII.EveryField
 
 /-! # Axiom check for the Paper VII formalization
 
@@ -25,6 +25,16 @@ Every result should depend only on `propext`, `Classical.choice` and `Quot.sound
 #print axioms PaperVII.ncrk_le_smallBound
 #print axioms PaperVII.base5
 #print axioms PaperVII.base8
+#print axioms PaperVII.smallBounds
+#print axioms PaperVII.mmaxSmallBounds
+#print axioms PaperVII.pow2Bound
+#print axioms PaperVII.mmaxPow2Bound
+#print axioms PaperVII.polyDefectField
+#print axioms PaperVII.quarterField
+#print axioms PaperVII.fifthField
+#print axioms PaperVII.logBoundField
+#print axioms PaperVII.smallBoundsField
+#print axioms PaperVII.pow2BoundField
 #print axioms PaperVII.quarterBound
 #print axioms PaperVII.mmaxQuarter
 #print axioms PaperVII.deltaQuarter
@@ -232,3 +242,61 @@ Every result should depend only on `propext`, `Classical.choice` and `Quot.sound
 #print axioms PaperVII.deltaQuarter_final
 #print axioms PaperVII.prQuarter_final
 #print axioms PaperVII.prQuarter_holds
+
+-- PaperVII/Thm12TwoSmall.lean
+#print axioms PaperVII.smallBound_c5
+#print axioms PaperVII.coarse_of_c5
+#print axioms PaperVII.ncrk_c5
+#print axioms PaperVII.ncrk_coarse
+#print axioms PaperVII.realized_c5
+#print axioms PaperVII.realized_coarse
+#print axioms PaperVII.realized_table
+#print axioms PaperVII.rmin_small
+#print axioms PaperVII.innerFacts2_of
+#print axioms PaperVII.inner2_18
+#print axioms PaperVII.inner2_24
+#print axioms PaperVII.inner2_26
+#print axioms PaperVII.inner2_30
+#print axioms PaperVII.inner2_32
+#print axioms PaperVII.special_18
+#print axioms PaperVII.special_24
+#print axioms PaperVII.special_26
+#print axioms PaperVII.special_30
+#print axioms PaperVII.special_32
+#print axioms PaperVII.smallBounds
+#print axioms PaperVII.mmaxSmallBounds
+
+-- PaperVII/Thm12TwoPow.lean
+#print axioms PaperVII.log_pow_sub_two
+#print axioms PaperVII.log_pow_add_one
+#print axioms PaperVII.two_pow_ge
+#print axioms PaperVII.thirtytwo_le_two_pow
+#print axioms PaperVII.ncrk_le_below_pow2
+#print axioms PaperVII.ncrk_le_pow2_sub_one
+#print axioms PaperVII.ncrk_lt_pow2
+#print axioms PaperVII.ncrk_le_pow2_add_one
+#print axioms PaperVII.realized_lt_pow2
+#print axioms PaperVII.realized_below_pow2
+#print axioms PaperVII.realized_pow2_add_one
+#print axioms PaperVII.special_64
+#print axioms PaperVII.pow2_core_big
+#print axioms PaperVII.pow2_core_6
+#print axioms PaperVII.pow2_core_7
+#print axioms PaperVII.pow2_core_8
+#print axioms PaperVII.pow2_core
+#print axioms PaperVII.pow2_step
+#print axioms PaperVII.pow2_all
+#print axioms PaperVII.pow2Bound
+#print axioms PaperVII.mmaxPow2Bound
+
+-- PaperVII/EveryField.lean
+#print axioms PaperVII.ncrk_eq_bc
+#print axioms PaperVII.sliceRank_le_and_rankBar
+#print axioms PaperVII.defectBoundField_of
+#print axioms PaperVII.sliceDefectBound_of
+#print axioms PaperVII.polyDefectField
+#print axioms PaperVII.quarterField
+#print axioms PaperVII.fifthField
+#print axioms PaperVII.logBoundField
+#print axioms PaperVII.smallBoundsField
+#print axioms PaperVII.pow2BoundField

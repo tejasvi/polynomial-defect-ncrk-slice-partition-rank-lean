@@ -52,7 +52,7 @@
 50: PaperVI/Core9.lean
 51: PaperVI/Exact1213.lean
 52: PaperVICheck/AxPaperVI.lean PaperVII/Statements.lean
-53: PaperVII/Laurent.lean PaperVII/PaperIIIBase.lean
+53: PaperVII/Laurent.lean PaperVII/PaperIIIBase.lean PaperVII/StatementsField.lean
 54: PaperVII/MasterAux.lean
 55: PaperVII/MasterBlk.lean
 56: PaperVII/MasterPt.lean
@@ -66,7 +66,8 @@
 64: PaperVII/LogArith.lean PaperVII/PolyStep.lean
 65: PaperVII/LogBound.lean PaperVII/PolyMain.lean PaperVII/SmallRanks.lean
 66: PaperVII/LogMain.lean PaperVII/PolyExplicit.lean
-67: PaperVII/PolyGeneral.lean
-68: PaperVII/PRBound.lean
+67: PaperVII/PolyGeneral.lean PaperVII/Thm12TwoSmall.lean
+68: PaperVII/PRBound.lean PaperVII/Thm12TwoPow.lean
 69: PaperVII/Final.lean
-70: PaperVIICheck/AxPaperVII.lean
+70: PaperVII/EveryField.lean
+71: PaperVIICheck/AxPaperVII.lean
